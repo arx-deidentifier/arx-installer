@@ -21,12 +21,38 @@ The installer is based on BitRock InstallBuilder.
    ```xml
    <origin>${build_project_directory}/java/java-osx/*</origin>
    ```
+   
+5. Add Windows and MacOS logos in `java.xml`
 
-5. Update the version number in `arx.xml`.
+   Modify `java/java.xml`
+   Find the `<createJavaLaunchers>` action and its `<javaLauncher>` element.
 
-6. Build the installers using InstallBuilder.
+   Add these lines inside `<javaLauncher>`:
+   `<windowsExecutableIcon>${installdir}/logo.ico</windowsExecutableIcon>`
+   `<osxApplicationBundleIcon>${installdir}/Resources/logo.icns</osxApplicationBundleIcon>`
 
-7. For macOS apply the following [bugfix](https://git.eclipse.org/r/#/c/105553/1/features/org.eclipse.equinox.executable.feature/bin/cocoa/macosx/x86_64/Eclipse.app/Contents/Info.plist) manually after the app has been bundled:
+   For example:
+   ```
+   <createJavaLaunchers>
+       <destination>${installdir}</destination>
+          <javaLauncherList>
+              <javaLauncher>
+               ...
+               <windowsExecutableIcon>${installdir}/logo.ico</windowsExecutableIcon>
+               <osxApplicationBundleIcon>${installdir}/Resources/logo.icns</osxApplicationBundleIcon>
+               ...
+           </javaLauncher>
+       </javaLauncherList>
+   </createJavaLaunchers>
+   ```
+
+6. Update the version number in `arx.xml`.
+
+7. Update the ARX version numbers in the repository root's `Info.plist`.
+
+8. Build the installers using InstallBuilder. Note: Select "Windows" instead of "Windows x64" as the build target in the InstallBuilder UI.
+
+9. For macOS apply the following [bugfix](https://git.eclipse.org/r/#/c/105553/1/features/org.eclipse.equinox.executable.feature/bin/cocoa/macosx/x86_64/Eclipse.app/Contents/Info.plist) manually after the app has been bundled:
 
    In `Info.plist` replace:
    ```xml
@@ -45,7 +71,7 @@ The installer is based on BitRock InstallBuilder.
    </array>
    ```
 
-8. Create hashes and signatures. Hashes can be created with **HashMyFiles** and signed with **Gpg4win**.
+10. Create hashes and signatures. Hashes can be created with **HashMyFiles** and signed with **Gpg4win**.
 
 ---
 

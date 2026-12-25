@@ -1441,6 +1441,8 @@
           <vmParameters>${java_launcher_vm_parameters}</vmParameters>
           <windowsResourceFileVersion>${project.version}</windowsResourceFileVersion>
           <workingDirectory>${java_launcher_destination}</workingDirectory>
+          <windowsExecutableIcon>${installdir}/logo.ico</windowsExecutableIcon>
+          <osxApplicationBundleIcon>${installdir}/Resources/logo.icns</osxApplicationBundleIcon>
         </javaLauncher>
       </javaLauncherList>
       <ruleList>

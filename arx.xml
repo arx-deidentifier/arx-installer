@@ -1,13 +1,15 @@
 <project>
     <shortName>ARX</shortName>
     <fullName>ARX</fullName>
-    <version>3.9.2</version>
+    <version>3.9.3</version>
     <createOsxBundleZip>1</createOsxBundleZip>
     <outputDirectory>${build_project_directory}/installers/</outputDirectory>
     <licenseFile>${build_project_directory}/arx-license.txt</licenseFile>
     <leftImage>${build_project_directory}/icons/logo_64.png</leftImage>
     <logoImage>${build_project_directory}/icons/logo_48.png</logoImage>
     <splashImage>${build_project_directory}/icons/splash.png</splashImage>
+    <windowsExecutableIcon>${build_project_directory}/icons/logo.ico</windowsExecutableIcon>
+    <productDisplayIcon>${installdir}/logo.ico</productDisplayIcon>
     <componentList>
         <component>
             <name>default</name>
