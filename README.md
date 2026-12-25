@@ -28,11 +28,14 @@ The installer is based on BitRock InstallBuilder.
    Find the `<createJavaLaunchers>` action and its `<javaLauncher>` element.
 
    Add these lines inside `<javaLauncher>`:
-   `<windowsExecutableIcon>${installdir}/logo.ico</windowsExecutableIcon>`
-   `<osxApplicationBundleIcon>${installdir}/Resources/logo.icns</osxApplicationBundleIcon>`
+   
+   ```xml
+      <windowsExecutableIcon>${installdir}/logo.ico</windowsExecutableIcon>
+      <osxApplicationBundleIcon>${installdir}/Resources/logo.icns</osxApplicationBundleIcon>
+   ```
 
    For example:
-   ```
+   ```xml
    <createJavaLaunchers>
        <destination>${installdir}</destination>
           <javaLauncherList>
