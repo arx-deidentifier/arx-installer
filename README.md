@@ -57,7 +57,7 @@ The installer is based on BitRock InstallBuilder.
 
 9. For macOS apply the following [bugfix](https://git.eclipse.org/r/#/c/105553/1/features/org.eclipse.equinox.executable.feature/bin/cocoa/macosx/x86_64/Eclipse.app/Contents/Info.plist) manually after the app has been bundled:
 
-   In `Info.plist` replace:
+   In `Info.plist` within `...installer.app.zip` replace:
    ```xml
    <array>
       <string>ar</string>
