@@ -215,16 +215,14 @@ block of XML characters -->
                     <encoding>utf-8</encoding>
                     <path>~/.local/share/applications/arx-${project.version}.desktop</path>
 <text>[Desktop Entry]
-Version=${project.version}
-Encoding=UTF-8
 Name=ARX-${project.version}
 Comment=ARX Anonymization Tool
-Exec=env GTK_THEME=Adwaita:light ${installdir}/${project.shortName}-launcher.run
+Exec=env GTK_THEME=Adwaita:light "${installdir}/${project.shortName}-launcher.run" %f
 Icon=${installdir}/logo_256.png
 Terminal=false
 Type=Application
-Categories=Application;Utility;
-MimeType=application/x-arx
+Categories=Utility;
+MimeType=application/x-arx;
 </text>
                 </writeFile>
                 <changePermissions>
@@ -238,14 +236,20 @@ MimeType=application/x-arx
                 <runProgram>
                     <program>update-desktop-database</program>
                     <programArguments>~/.local/share/applications</programArguments>
+                    <abortOnError>0</abortOnError>
+                    <showMessageOnError>0</showMessageOnError>
                 </runProgram>
                 <runProgram>
                     <program>update-mime-database</program>
                     <programArguments>~/.local/share/mime</programArguments>
+                    <abortOnError>0</abortOnError>
+                    <showMessageOnError>0</showMessageOnError>
                 </runProgram>
                 <runProgram>
                     <program>xdg-icon-resource</program>
                     <programArguments>install --size 256 --context mimetypes ${installdir}/logo_256.png application-x-arx</programArguments>
+                    <abortOnError>0</abortOnError>
+                    <showMessageOnError>0</showMessageOnError>
                 </runProgram>
             </actionList>
             <ruleList>
@@ -372,19 +376,27 @@ block of XML characters -->
                 </platformTest>
             </ruleList>
         </removeWindowsFileAssociation>
-        <actionGroup>
+        <actionGroup> 
             <actionList>
-                <runProgram>
-                    <program>xdg-mime</program>
-                    <programArguments>uninstall ${installdir}/${project.vendor}-${product_version}-x-arx.xml</programArguments>
-                </runProgram>
-                <deleteFile>
-                    <path>~/.local/share/applications/arx-${product_version}.desktop</path>
-                </deleteFile>
-                <deleteFile>
-                    <path>${installdir}/${project.vendor}-${product_version}-x-arx.xml</path>
-                </deleteFile>
-            </actionList>
+			    <runProgram>
+			        <program>xdg-mime</program>
+			        <programArguments>uninstall "${installdir}/${project.vendor}-${product_version}-x-arx.xml"</programArguments>
+			        <abortOnError>0</abortOnError>
+			        <showMessageOnError>0</showMessageOnError>
+			    </runProgram>
+			    <deleteFile>
+			        <path>~/.local/share/applications/arx-${product_version}.desktop</path>
+			    </deleteFile>
+			    <runProgram>
+			        <program>update-desktop-database</program>
+			        <programArguments>"${user_home_directory}/.local/share/applications"</programArguments>
+			        <abortOnError>0</abortOnError>
+			        <showMessageOnError>0</showMessageOnError>
+			    </runProgram>
+			    <deleteFile>
+			        <path>${installdir}/${project.vendor}-${product_version}-x-arx.xml</path>
+			    </deleteFile>
+			</actionList>
             <ruleList>
                 <platformTest>
                     <type>linux</type>
